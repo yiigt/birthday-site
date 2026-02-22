@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ffe6f0, #fff);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+button {
+    padding: 16px 36px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff7aa2;
+    color: white;
+    cursor: pointer;
+}
+
+#message {
+    margin-top: 25px;
+    font-size: 22px;
+    color: #ff4d88;
+    display: none;
+    line-height: 1.5;
+}
+
+.fall {
+    position: absolute;
+    top: -40px;
+    font-size: 26px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <button onclick="startSurprise()">🎁 Tap for a Surprise 🎁</button>
+
+    <div id="message">
+        🎂 Happy Birthdayyy 🎂🥳<br>
+        I’m so lucky to have met you and to call you my friend.<br>
+        You deserve the best of everything — today and always.<br>
+        Even from miles away, you’ve been such a meaningful part of my life.
+    </div>
+</div>
+
+<script>
+function startSurprise() {
+    document.getElementById("message").style.display = "block";
+
+    window.open(
+        "https://youtu.be/V2KRJXL6JZo",
+        "_blank"
+    );
+
+    for (let i = 0; i < 30; i++) {
+        const el = document.createElement("div");
+        el.className = "fall";
+        el.innerHTML = ["💖","🎈","🎂","💕","🧁"][Math.floor(Math.random()*5)];
+        el.style.left = Math.random() * window.innerWidth + "px";
+        el.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+    }
+}
+</script>
+
+</body>
+</html>
